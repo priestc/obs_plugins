@@ -1,0 +1,248 @@
+obs            = obslua
+youtube_url    = ""
+download_dir   = os.getenv("HOME") .. "/Videos/"
+target_file    = ""
+script_path    = ""
+video_title    = ""
+screen_pos     = "top right"
+target_height  = 270
+border_padding = 40
+font_size      = 16
+video_volume   = -15.0
+
+function script_description()
+    return "Crash-Proof YouTube Reactor: Automates layout quadrant positioning, word-wrapping fonts, mixer volumes, and direct audio monitoring tracks."
+end
+
+function script_properties()
+    local props = obs.obs_properties_create()
+    obs.obs_properties_add_text(props, "url_input", "YouTube Video URL Link:", obs.OBS_TEXT_DEFAULT)
+    
+    local status_prop = obs.obs_properties_add_text(props, "status_label", "Current Status:", obs.OBS_TEXT_INFO)
+    obs.obs_property_set_enabled(status_prop, false)
+    
+    obs.obs_properties_add_int(props, "height_input", "Target Video Height (px):", 100, 1080, 1)
+    obs.obs_properties_add_int_slider(props, "padding_input", "Border Spacing / Padding (px):", 0, 300, 5)
+    obs.obs_properties_add_int(props, "font_size_input", "Overlay Font Size (pt):", 10, 72, 1)
+    obs.obs_properties_add_float_slider(props, "volume_input", "Injected Video Volume (dB):", -60.0, 0.0, 0.5)
+    
+    local pos_list = obs.obs_properties_add_list(props, "position_select", "Video Screen Corner:", obs.OBS_COMBO_TYPE_LIST, obs.OBS_COMBO_FORMAT_STRING)
+    obs.obs_property_list_add_string(pos_list, "Top Left Corner", "top left")
+    obs.obs_property_list_add_string(pos_list, "Top Right Corner", "top right")
+    obs.obs_property_list_add_string(pos_list, "Bottom Left Corner", "bottom left")
+    obs.obs_property_list_add_string(pos_list, "Bottom Right Corner", "bottom right")
+
+    obs.obs_properties_add_button(props, "download_btn", "Download & Inject to Canvas", trigger_download)
+    return props
+end
+
+function script_defaults(settings)
+    obs.obs_data_set_default_string(settings, "status_label", "Idle - Ready for URL link...")
+    obs.obs_data_set_default_string(settings, "position_select", "top right")
+    obs.obs_data_set_default_int(settings, "height_input", 270)
+    obs.obs_data_set_default_int(settings, "padding_input", 40)
+    obs.obs_data_set_default_int(settings, "font_size_input", 16)
+    obs.obs_data_set_double(settings, "volume_input", -15.0)
+end
+
+function script_update(settings)
+    youtube_url     = obs.obs_data_get_string(settings, "url_input")
+    screen_pos      = obs.obs_data_get_string(settings, "position_select")
+    target_height   = obs.obs_data_get_int(settings, "height_input")
+    border_padding  = obs.obs_data_get_int(settings, "padding_input")
+    font_size       = obs.obs_data_get_int(settings, "font_size_input")
+    video_volume    = obs.obs_data_get_double(settings, "volume_input")
+    script_path     = settings
+
+    local video_source = obs.obs_get_source_by_name("React_Video_Asset")
+    if video_source then
+        obs.obs_source_set_volume(video_source, math.pow(10.0, video_volume / 20.0))
+        obs.obs_source_release(video_source)
+    end
+end
+
+function update_ui(text)
+    if script_path then
+        obs.obs_data_set_string(script_path, "status_label", text)
+    end
+end
+
+function check_download_status()
+    if target_file ~= "" and obs.os_file_exists(target_file) then
+        local handle = io.popen('fuser "' .. target_file .. '" 2>/dev/null')
+        local check = handle:read("*a")
+        handle:close()
+        
+        if check == "" then
+            obs.timer_remove(check_download_status)
+            update_ui("SUCCESS: Video and Metadata fully injected!")
+            inject_media_and_text(target_file)
+            target_file = ""
+        else
+            update_ui("Downloading video asset... [ In Progress ]")
+        end
+    else
+        update_ui("Connecting to YouTube stream maps...")
+    end
+end
+function trigger_download(properties, button)
+    if not youtube_url or youtube_url == "" then
+        update_ui("ABORTED: Input URL field is blank.")
+        return true
+    end
+
+    update_ui("Analyzing video metadata...")
+    local clean_url = youtube_url:gsub("%s+$", "")
+    
+    local t_handle = io.popen('yt-dlp --skip-download --print "%(title)s" "' .. clean_url .. '"')
+    video_title = t_handle:read("*a")
+    t_handle:close()
+    
+    if not video_title or video_title == "" then
+        video_title = "Reaction Video Asset"
+    else
+        video_title = video_title:gsub("%s+$", "")
+    end
+    
+    local f_handle = io.popen('yt-dlp --skip-download --print "%(title)s.mp4" "' .. clean_url .. '"')
+    local filename = f_handle:read("*a")
+    f_handle:close()
+    
+    if not filename or filename == "" then
+        filename = "react_video.mp4"
+    else
+        filename = filename:gsub("%s+$", "")
+    end
+    
+    target_file = download_dir .. filename
+    
+    local cmd = 'yt-dlp -f "bestvideo[height<=1080]+bestaudio/best" --merge-output-format mp4 -o "' .. target_file .. '" "' .. clean_url .. '" &'
+    os.execute(cmd)
+    
+    obs.timer_add(check_download_status, 1000)
+    return true
+end
+
+function inject_media_and_text(file_path)
+    local v_source_name = "React_Video_Asset"
+    local b_source_name = "React_Video_Metadata_HTML"
+    
+    local current_scene = obs.obs_frontend_get_current_scene()
+    local scene = obs.obs_scene_from_source(current_scene)
+    
+    local old_sources = {v_source_name, b_source_name, "React_Video_Title", "React_Video_URL"}
+    for _, name in ipairs(old_sources) do
+        local old = obs.obs_get_source_by_name(name)
+        if old then
+            local item = obs.obs_scene_find_source_item(scene, name)
+            if item then obs.obs_scene_item_remove(item) end
+            obs.obs_source_release(old)
+        end
+    end
+
+    local html_path = download_dir .. "obs_metadata_card.html"
+    local file = io.open(html_path, "w")
+    file:write([[
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Ubuntu', sans-serif;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: ]] .. font_size .. [[px;
+            word-wrap: break-word;
+            word-break: break-word;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+        .title { margin-bottom: 8px; line-height: 1.3; }
+        .url { color: #00e676; font-size: ]] .. math.floor(font_size * 0.85) .. [[px; word-break: break-all; opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="title">]] .. video_title .. [[</div>
+    <div class="url">]] .. youtube_url .. [[</div>
+</body>
+</html>
+    ]])
+    file:close()
+
+    local v_settings = obs.obs_data_create()
+    obs.obs_data_set_string(v_settings, "local_file", file_path)
+    obs.obs_data_set_bool(v_settings, "looping", false)
+    local new_video_source = obs.obs_source_create("ffmpeg_source", v_source_name, v_settings, nil)
+    local v_scene_item = obs.obs_scene_add(scene, new_video_source)
+    if v_scene_item then obs.obs_sceneitem_set_order(v_scene_item, obs.OBS_ORDER_MOVE_TOP) end
+    obs.obs_data_release(v_settings)
+
+    if new_video_source then
+        local volume_multiplier = math.pow(10.0, video_volume / 20.0)
+        obs.obs_source_set_volume(new_video_source, volume_multiplier)
+        obs.obs_source_set_monitoring_type(new_video_source, 2)
+    end
+
+    local b_settings = obs.obs_data_create()
+    obs.obs_data_set_bool(b_settings, "is_local_file", true)
+    obs.obs_data_set_string(b_settings, "local_file", html_path)
+    obs.obs_data_set_int(b_settings, "width", 400) 
+    obs.obs_data_set_int(b_settings, "height", 300) 
+    
+    local new_browser_source = obs.obs_source_create("browser_source", b_source_name, b_settings, nil)
+    local b_scene_item = obs.obs_scene_add(scene, new_browser_source)
+    if b_scene_item then obs.obs_sceneitem_set_order(b_scene_item, obs.OBS_ORDER_MOVE_TOP) end
+    obs.obs_data_release(b_settings)
+
+    if v_scene_item and b_scene_item then
+        local function align_geometry()
+            local raw_w = obs.obs_source_get_width(new_video_source)
+            local raw_h = obs.obs_source_get_height(new_video_source)
+            if raw_w == 0 or raw_h == 0 then obs.timer_add(align_geometry, 50) return end
+            obs.timer_remove(align_geometry)
+            
+            local custom_scale = target_height / raw_h
+            local scale_factor = obs.vec2()
+            scale_factor.x, scale_factor.y = custom_scale, custom_scale
+            obs.obs_sceneitem_set_scale(v_scene_item, scale_factor)
+            
+            local video_info = obs.obs_video_info()
+            obs.obs_get_video_info(video_info)
+            local canvas_width, canvas_height = video_info.base_width, video_info.base_height
+            local v_width, v_height = raw_w * custom_scale, raw_h * custom_scale
+            
+            local s = obs.obs_source_get_settings(new_browser_source)
+            obs.obs_data_set_int(s, "width", math.floor(v_width))
+            obs.obs_source_update(new_browser_source, s)
+            obs.obs_data_release(s)
+            
+            local final_v_pos = obs.vec2()
+            if screen_pos == "top left" then
+                final_v_pos.x, final_v_pos.y = border_padding, border_padding
+            elseif screen_pos == "bottom left" then
+                final_v_pos.x = border_padding
+                final_v_pos.y = canvas_height - v_height - 300 - border_padding
+            elseif screen_pos == "bottom right" then
+                final_v_pos.x = canvas_width - v_width - border_padding
+                final_v_pos.y = canvas_height - v_height - 300 - border_padding
+            else 
+                final_v_pos.x = canvas_width - v_width - border_padding
+                final_v_pos.y = border_padding
+            end
+            
+            local final_b_pos = obs.vec2()
+            final_b_pos.x, final_b_pos.y = final_v_pos.x, final_v_pos.y + v_height + 15
+            
+            obs.obs_sceneitem_set_pos(v_scene_item, final_v_pos)
+            obs.obs_sceneitem_set_pos(b_scene_item, final_b_pos)
+        end
+        align_geometry()
+    end
+    
+    obs.obs_source_release(new_video_source)
+    obs.obs_source_release(new_browser_source)
+    obs.obs_source_release(current_scene)
+end
+
