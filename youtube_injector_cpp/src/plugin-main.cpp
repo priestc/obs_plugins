@@ -1,5 +1,6 @@
 #include <obs-module.h>
 #include <obs-frontend-api.h>
+#include <obs.h>
 #include <QMainWindow>
 #include <QDockWidget>
 #include <QLineEdit>
@@ -14,6 +15,7 @@ OBS_MODULE_AUTHOR("Chris Priest")
 const int TARGET_HEIGHT = 270;
 const int BORDER_PADDING = 40;
 
+// Native UI Window Dock Panel Class
 class ReactorDock : public QDockWidget {
 public:
     ReactorDock(QWidget *parent = nullptr) : QDockWidget(parent) {
@@ -76,3 +78,5 @@ bool obs_module_load(void) {
     });
     return true;
 }
+
+void obs_module_unload(void) {}
