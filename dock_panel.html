@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { background: #18181b; color: #fff; font-family: sans-serif; padding: 10px; }
+        input { width: 80%; padding: 5px; }
+        button { padding: 5px 10px; }
+    </style>
+</head>
+<body>
+    <input id="video-url" placeholder="Paste YouTube link here..." />
+    <button onclick="sendUrlToObs()">Inject</button>
+
+    <script>
+        function sendUrlToObs() {
+            const urlValue = document.getElementById('video-url').value;
+            if (!urlValue) return;
+            // Writes URL to temp file via node/webkit
+            fetch('http://localhost:8080/set_url?url=' + encodeURIComponent(urlValue));
+        }
+    </script>
+</body>
+</html>

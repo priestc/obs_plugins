@@ -1,3 +1,16 @@
+
+-- Native JavaScript CEF communication channel callback loop
+function on_dock_inject_signal(json_data_packet)
+    local data = obslua.obs_data_create_from_json(json_data_packet)
+    local target_url = obslua.obs_data_get_string(data, "url")
+    obslua.obs_data_release(data)
+    
+    if target_url and target_url ~= "" then
+        print("[Dock-Event] Received remote launch request for link: " .. target_url)
+        youtube_url = target_url
+        trigger_download(nil, nil)
+    end
+end
 obs            = obslua
 youtube_url    = ""
 download_dir   = os.getenv("HOME") .. "/Videos/"
@@ -57,7 +70,10 @@ function script_defaults(settings)
     obs.obs_data_set_default_int(settings, "padding_input", 40)
     obs.obs_data_set_default_int(settings, "font_size_input", 24)
     obs.obs_data_set_double(settings, "volume_input", -15.0)
+    if not obs.obs_data_has_user_value(settings, "delete_toggle") then
+
     obs.obs_data_set_bool(settings, "delete_toggle", true)
+    end
     obs.obs_data_set_default_int(settings, "track_select", 1) -- Defaults to Track 1 out-of-the-box
     obs.obs_data_set_default_string(settings, "download_path_input", os.getenv("HOME") .. "/Videos/")
 end
