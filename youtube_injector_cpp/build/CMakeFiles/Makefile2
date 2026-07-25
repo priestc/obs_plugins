@@ -63,11 +63,11 @@ CMAKE_BINARY_DIR = /Users/chrispriest/Documents/GitHub/obs_plugins/youtube_injec
 # Directory level rules for the build root directory
 
 # The main recursive "all" target.
-all: CMakeFiles/youtube_injector_cpp.dir/all
+all: CMakeFiles/youtube_injector.dir/all
 .PHONY : all
 
 # The main recursive "codegen" target.
-codegen: CMakeFiles/youtube_injector_cpp.dir/codegen
+codegen: CMakeFiles/youtube_injector.dir/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
@@ -75,40 +75,40 @@ preinstall:
 .PHONY : preinstall
 
 # The main recursive "clean" target.
-clean: CMakeFiles/youtube_injector_cpp.dir/clean
+clean: CMakeFiles/youtube_injector.dir/clean
 .PHONY : clean
 
 #=============================================================================
-# Target rules for target CMakeFiles/youtube_injector_cpp.dir
+# Target rules for target CMakeFiles/youtube_injector.dir
 
 # All Build rule for target.
-CMakeFiles/youtube_injector_cpp.dir/all:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/youtube_injector_cpp.dir/build.make CMakeFiles/youtube_injector_cpp.dir/depend
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/youtube_injector_cpp.dir/build.make CMakeFiles/youtube_injector_cpp.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/chrispriest/Documents/GitHub/obs_plugins/youtube_injector_cpp/build/CMakeFiles --progress-num=1,2 "Built target youtube_injector_cpp"
-.PHONY : CMakeFiles/youtube_injector_cpp.dir/all
+CMakeFiles/youtube_injector.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/youtube_injector.dir/build.make CMakeFiles/youtube_injector.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/youtube_injector.dir/build.make CMakeFiles/youtube_injector.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/chrispriest/Documents/GitHub/obs_plugins/youtube_injector_cpp/build/CMakeFiles --progress-num=1,2 "Built target youtube_injector"
+.PHONY : CMakeFiles/youtube_injector.dir/all
 
 # Build rule for subdir invocation for target.
-CMakeFiles/youtube_injector_cpp.dir/rule: cmake_check_build_system
+CMakeFiles/youtube_injector.dir/rule: cmake_check_build_system
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/chrispriest/Documents/GitHub/obs_plugins/youtube_injector_cpp/build/CMakeFiles 2
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/youtube_injector_cpp.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/youtube_injector.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/chrispriest/Documents/GitHub/obs_plugins/youtube_injector_cpp/build/CMakeFiles 0
-.PHONY : CMakeFiles/youtube_injector_cpp.dir/rule
+.PHONY : CMakeFiles/youtube_injector.dir/rule
 
 # Convenience name for target.
-youtube_injector_cpp: CMakeFiles/youtube_injector_cpp.dir/rule
-.PHONY : youtube_injector_cpp
+youtube_injector: CMakeFiles/youtube_injector.dir/rule
+.PHONY : youtube_injector
 
 # codegen rule for target.
-CMakeFiles/youtube_injector_cpp.dir/codegen:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/youtube_injector_cpp.dir/build.make CMakeFiles/youtube_injector_cpp.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/chrispriest/Documents/GitHub/obs_plugins/youtube_injector_cpp/build/CMakeFiles --progress-num=1,2 "Finished codegen for target youtube_injector_cpp"
-.PHONY : CMakeFiles/youtube_injector_cpp.dir/codegen
+CMakeFiles/youtube_injector.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/youtube_injector.dir/build.make CMakeFiles/youtube_injector.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/Users/chrispriest/Documents/GitHub/obs_plugins/youtube_injector_cpp/build/CMakeFiles --progress-num=1,2 "Finished codegen for target youtube_injector"
+.PHONY : CMakeFiles/youtube_injector.dir/codegen
 
 # clean rule for target.
-CMakeFiles/youtube_injector_cpp.dir/clean:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/youtube_injector_cpp.dir/build.make CMakeFiles/youtube_injector_cpp.dir/clean
-.PHONY : CMakeFiles/youtube_injector_cpp.dir/clean
+CMakeFiles/youtube_injector.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/youtube_injector.dir/build.make CMakeFiles/youtube_injector.dir/clean
+.PHONY : CMakeFiles/youtube_injector.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

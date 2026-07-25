@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/Users/chrispriest/Documents/GitHub/obs_plugins/youtube_injector_cpp/src/plugin-main.cpp" "CMakeFiles/youtube_injector_cpp.dir/src/plugin-main.cpp.o" "gcc" "CMakeFiles/youtube_injector_cpp.dir/src/plugin-main.cpp.o.d"
+  "/Users/chrispriest/Documents/GitHub/obs_plugins/youtube_injector_cpp/src/plugin-main.cpp" "CMakeFiles/youtube_injector.dir/src/plugin-main.cpp.o" "gcc" "CMakeFiles/youtube_injector.dir/src/plugin-main.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

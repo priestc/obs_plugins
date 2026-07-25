@@ -117,24 +117,24 @@ depend:
 .PHONY : depend
 
 #=============================================================================
-# Target rules for targets named youtube_injector_cpp
+# Target rules for targets named youtube_injector
 
 # Build rule for target.
-youtube_injector_cpp: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 youtube_injector_cpp
-.PHONY : youtube_injector_cpp
+youtube_injector: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 youtube_injector
+.PHONY : youtube_injector
 
 # fast build rule for target.
-youtube_injector_cpp/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/youtube_injector_cpp.dir/build.make CMakeFiles/youtube_injector_cpp.dir/build
-.PHONY : youtube_injector_cpp/fast
+youtube_injector/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/youtube_injector.dir/build.make CMakeFiles/youtube_injector.dir/build
+.PHONY : youtube_injector/fast
 
 src/plugin-main.o: src/plugin-main.cpp.o
 .PHONY : src/plugin-main.o
 
 # target to build an object file
 src/plugin-main.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/youtube_injector_cpp.dir/build.make CMakeFiles/youtube_injector_cpp.dir/src/plugin-main.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/youtube_injector.dir/build.make CMakeFiles/youtube_injector.dir/src/plugin-main.cpp.o
 .PHONY : src/plugin-main.cpp.o
 
 src/plugin-main.i: src/plugin-main.cpp.i
@@ -142,7 +142,7 @@ src/plugin-main.i: src/plugin-main.cpp.i
 
 # target to preprocess a source file
 src/plugin-main.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/youtube_injector_cpp.dir/build.make CMakeFiles/youtube_injector_cpp.dir/src/plugin-main.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/youtube_injector.dir/build.make CMakeFiles/youtube_injector.dir/src/plugin-main.cpp.i
 .PHONY : src/plugin-main.cpp.i
 
 src/plugin-main.s: src/plugin-main.cpp.s
@@ -150,7 +150,7 @@ src/plugin-main.s: src/plugin-main.cpp.s
 
 # target to generate assembly for a file
 src/plugin-main.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/youtube_injector_cpp.dir/build.make CMakeFiles/youtube_injector_cpp.dir/src/plugin-main.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/youtube_injector.dir/build.make CMakeFiles/youtube_injector.dir/src/plugin-main.cpp.s
 .PHONY : src/plugin-main.cpp.s
 
 # Help Target
@@ -161,7 +161,7 @@ help:
 	@echo "... depend"
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
-	@echo "... youtube_injector_cpp"
+	@echo "... youtube_injector"
 	@echo "... src/plugin-main.o"
 	@echo "... src/plugin-main.i"
 	@echo "... src/plugin-main.s"

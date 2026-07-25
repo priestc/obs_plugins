@@ -1,4 +1,4 @@
-CMakeFiles/youtube_injector_cpp.dir/src/plugin-main.cpp.o: \
+CMakeFiles/youtube_injector.dir/src/plugin-main.cpp.o: \
   /Users/chrispriest/Documents/GitHub/obs_plugins/youtube_injector_cpp/src/plugin-main.cpp \
   /Users/chrispriest/Documents/GitHub/obs_plugins/youtube_injector_cpp/external/obs-module.h \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/stddef.h \

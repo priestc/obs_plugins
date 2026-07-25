@@ -1,9 +1,10 @@
 #include "obs-module.h"
-#include <QMainWindow>
-#include <QDockWidget>
-#include <QLineEdit>
-#include <QPushButton>
-#include <QVBoxLayout>
+#include <QtWidgets/QMainWindow>
+#include <QtWidgets/QDockWidget>
+#include <QtWidgets/QLineEdit>
+#include <QtWidgets/QPushButton>
+#include <QtWidgets/QVBoxLayout>
+
 #include <string>
 #include <cstdlib>
 #include <cstring>
@@ -16,7 +17,6 @@ const int BORDER_PADDING = 40;
 class YouTubeInjectorDock : public QDockWidget {
 public:
     YouTubeInjectorDock(QWidget *parent = nullptr) : QDockWidget(parent) {
-        // UNIFIED SYSTEM NAMING: Changes all public window frames to YouTube Injector
         setWindowTitle("YouTube Injector");
         setObjectName("youtube_injector_native_dock");
         
@@ -55,7 +55,6 @@ static bool EnumItemsCallback(obs_scene_t *scene, obs_sceneitem_t *item, void *p
     obs_source_t *item_source = obs_sceneitem_get_source(item);
     const char *name = obs_source_get_name(item_source);
     
-    // UNIFIED ASSET TARGETING: Matches your updated non-reactor naming layout
     if (name && std::strcmp(name, "Injected_Video_Asset") == 0) {
         uint32_t raw_h = obs_source_get_height(context->target_video_source);
         if (raw_h > 0) {
@@ -95,7 +94,6 @@ static void* CreateYouTubeInjectorDockInstance(void* parent) {
 }
 
 bool obs_module_load(void) {
-    // UNIFIED REGISTRATION: Locks down your exact preferred menu selection name
     obs_frontend_add_dock_by_id("youtube_injector_native_dock", "YouTube Injector", CreateYouTubeInjectorDockInstance);
     return true;
 }

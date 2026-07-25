@@ -429,5 +429,5 @@ set(CMAKE_MAKEFILE_PRODUCTS
 
 # Dependency information for all targets:
 set(CMAKE_DEPEND_INFO_FILES
-  "CMakeFiles/youtube_injector_cpp.dir/DependInfo.cmake"
+  "CMakeFiles/youtube_injector.dir/DependInfo.cmake"
   )

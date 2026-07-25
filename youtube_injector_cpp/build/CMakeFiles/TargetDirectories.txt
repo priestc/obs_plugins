@@ -1,3 +1,3 @@
-/Users/chrispriest/Documents/GitHub/obs_plugins/youtube_injector_cpp/build/CMakeFiles/youtube_injector_cpp.dir
+/Users/chrispriest/Documents/GitHub/obs_plugins/youtube_injector_cpp/build/CMakeFiles/youtube_injector.dir
 /Users/chrispriest/Documents/GitHub/obs_plugins/youtube_injector_cpp/build/CMakeFiles/edit_cache.dir
 /Users/chrispriest/Documents/GitHub/obs_plugins/youtube_injector_cpp/build/CMakeFiles/rebuild_cache.dir
