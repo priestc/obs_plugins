@@ -1,6 +1,6 @@
-#include <obs-module.h>
-#include <obs-frontend-api.h>
-#include <obs.h>
+#include <libobs/obs-module.h>
+#include <libobs/obs-frontend-api.h>
+#include <libobs/obs.h>
 #include <QMainWindow>
 #include <QDockWidget>
 #include <QLineEdit>
