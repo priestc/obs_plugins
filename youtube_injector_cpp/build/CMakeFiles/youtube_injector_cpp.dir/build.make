@@ -96,6 +96,7 @@ youtube_injector_cpp_EXTERNAL_OBJECTS =
 youtube_injector_cpp.plugin: CMakeFiles/youtube_injector_cpp.dir/src/plugin-main.cpp.o
 youtube_injector_cpp.plugin: CMakeFiles/youtube_injector_cpp.dir/build.make
 youtube_injector_cpp.plugin: /opt/homebrew/lib/QtWidgets.framework/Versions/A/QtWidgets
+youtube_injector_cpp.plugin: /Applications/OBS.app/Contents/Frameworks/obs-frontend-api.dylib
 youtube_injector_cpp.plugin: /opt/homebrew/lib/QtGui.framework/Versions/A/QtGui
 youtube_injector_cpp.plugin: /opt/homebrew/lib/QtCore.framework/Versions/A/QtCore
 youtube_injector_cpp.plugin: CMakeFiles/youtube_injector_cpp.dir/link.txt

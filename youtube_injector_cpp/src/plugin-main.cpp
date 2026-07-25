@@ -1,6 +1,4 @@
-#include <libobs/obs-module.h>
-#include <libobs/obs-frontend-api.h>
-#include <libobs/obs.h>
+#include "obs-module.h"
 #include <QMainWindow>
 #include <QDockWidget>
 #include <QLineEdit>
@@ -8,18 +6,18 @@
 #include <QVBoxLayout>
 #include <string>
 #include <cstdlib>
+#include <cstring>
 
 OBS_DECLARE_MODULE()
-OBS_MODULE_AUTHOR("Chris Priest")
 
 const int TARGET_HEIGHT = 270;
 const int BORDER_PADDING = 40;
 
-// Native UI Window Dock Panel Class
-class ReactorDock : public QDockWidget {
+class YouTubeInjectorDock : public QDockWidget {
 public:
-    ReactorDock(QWidget *parent = nullptr) : QDockWidget(parent) {
-        setWindowTitle("YouTube Reactor Native");
+    YouTubeInjectorDock(QWidget *parent = nullptr) : QDockWidget(parent) {
+        // UNIFIED SYSTEM NAMING: Changes all public window frames to YouTube Injector
+        setWindowTitle("YouTube Injector");
         setObjectName("youtube_injector_native_dock");
         
         QWidget *widget = new QWidget(this);
@@ -40,22 +38,26 @@ public:
             std::string url = input->text().toStdString();
             if (url.empty()) return;
             
-            std::string cmd = "/opt/homebrew/bin/yt-dlp -f \"bestvideo[height<=1080]+bestaudio/best\" --merge-output-format mp4 -o ~/Videos/react_video.mp4 \"" + url + "\" &";
+            std::string cmd = "/opt/homebrew/bin/yt-dlp -f \"bestvideo[height<=1080]+bestaudio/best\" --merge-output-format mp4 -o ~/Videos/inject_video.mp4 \"" + url + "\" &";
             std::system(cmd.c_str());
             input->clear();
         });
     }
 };
 
-void AlignReactorGeometry() {
-    obs_source_t* video_source = obs_get_source_by_name("React_Video_Asset");
-    if (!video_source) return;
+struct AlignmentContext {
+    obs_source_t* target_video_source;
+    bool found;
+};
+
+static bool EnumItemsCallback(obs_scene_t *scene, obs_sceneitem_t *item, void *param) {
+    AlignmentContext *context = (AlignmentContext*)param;
+    obs_source_t *item_source = obs_sceneitem_get_source(item);
+    const char *name = obs_source_get_name(item_source);
     
-    obs_scene_t* current_scene = obs_frontend_get_current_scene();
-    obs_sceneitem_t* item = obs_scene_find_source_item(current_scene, "React_Video_Asset");
-    
-    if (item) {
-        uint32_t raw_h = obs_source_get_height(video_source);
+    // UNIFIED ASSET TARGETING: Matches your updated non-reactor naming layout
+    if (name && std::strcmp(name, "Injected_Video_Asset") == 0) {
+        uint32_t raw_h = obs_source_get_height(context->target_video_source);
         if (raw_h > 0) {
             float custom_scale = (float)TARGET_HEIGHT / (float)raw_h;
             vec2 scale_factor;
@@ -66,16 +68,35 @@ void AlignReactorGeometry() {
             vec2_set(&final_position, 1920 - (480 + BORDER_PADDING), BORDER_PADDING);
             obs_sceneitem_set_pos(item, &final_position);
         }
+        context->found = true;
+        return false;
     }
+    return true;
+}
+
+void AlignVideoGeometry() {
+    obs_source_t* video_source = obs_get_source_by_name("Injected_Video_Asset");
+    if (!video_source) return;
     
-    obs_scene_release(current_scene);
+    obs_source_t* current_scene_source = obs_frontend_get_current_scene();
+    if (current_scene_source) {
+        obs_scene_t* scene = obs_scene_from_source(current_scene_source);
+        if (scene) {
+            AlignmentContext context = { video_source, false };
+            obs_scene_enum_items(scene, EnumItemsCallback, &context);
+        }
+        obs_source_release(current_scene_source);
+    }
     obs_source_release(video_source);
 }
 
+static void* CreateYouTubeInjectorDockInstance(void* parent) {
+    return new YouTubeInjectorDock((QWidget*)parent);
+}
+
 bool obs_module_load(void) {
-    obs_frontend_add_dock_by_id("youtube_reactor_native_dock", "YouTube Reactor Native", []() {
-        return new ReactorDock((QWidget*)obs_frontend_get_main_window());
-    });
+    // UNIFIED REGISTRATION: Locks down your exact preferred menu selection name
+    obs_frontend_add_dock_by_id("youtube_injector_native_dock", "YouTube Injector", CreateYouTubeInjectorDockInstance);
     return true;
 }
 

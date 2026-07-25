@@ -9,13 +9,8 @@ target_sources(${PROJECT_NAME} PRIVATE
     src/plugin-main.cpp
 )
 
-# THE DEFINITIVE MACOS FIX: Passes the framework flag directly to the compilation stream 
-# so AppleClang maps "#include <libobs/obs-module.h>" natively.
-target_compile_options(${PROJECT_NAME} PRIVATE
-    "-F/Applications/OBS.app/Contents/Frameworks"
-)
-
 target_include_directories(${PROJECT_NAME} PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/external
     ${Qt6Widgets_INCLUDE_DIRS}
     ${Qt6Core_INCLUDE_DIRS}
 )
@@ -23,8 +18,10 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 target_link_libraries(${PROJECT_NAME} PRIVATE
     Qt6::Widgets
     "-F/Applications/OBS.app/Contents/Frameworks -framework libobs"
+    "/Applications/OBS.app/Contents/Frameworks/obs-frontend-api.dylib"
 )
 
+# THE SYSTEM LOADING FIX: Keeps properties strictly unified so obs_load_module parses the binary payload cleanly
 set_target_properties(${PROJECT_NAME} PROPERTIES
     PREFIX ""
     SUFFIX ".plugin"
