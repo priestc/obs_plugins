@@ -71,7 +71,7 @@ void AlignReactorGeometry() {
 }
 
 bool obs_module_load(void) {
-    obs_frontend_add_dock_by_id("youtube_injector_native_dock", "YouTube Reactor Native", []() {
+    obs_frontend_add_dock_by_id("youtube_reactor_native_dock", "YouTube Reactor Native", []() {
         return new ReactorDock((QWidget*)obs_frontend_get_main_window());
     });
     return true;
