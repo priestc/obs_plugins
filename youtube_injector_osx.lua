@@ -7,7 +7,7 @@ video_title    = ""
 screen_pos     = "top right"
 target_height  = 270
 border_padding = 40
-font_size      = 16
+font_size      = 24
 video_volume   = -15.0
 delete_local   = true
 target_track   = 1 -- Global tracker variable for custom track routing assignments
@@ -55,7 +55,7 @@ function script_defaults(settings)
     obs.obs_data_set_default_string(settings, "position_select", "top right")
     obs.obs_data_set_default_int(settings, "height_input", 270)
     obs.obs_data_set_default_int(settings, "padding_input", 40)
-    obs.obs_data_set_default_int(settings, "font_size_input", 16)
+    obs.obs_data_set_default_int(settings, "font_size_input", 24)
     obs.obs_data_set_double(settings, "volume_input", -15.0)
     obs.obs_data_set_bool(settings, "delete_toggle", true)
     obs.obs_data_set_default_int(settings, "track_select", 1) -- Defaults to Track 1 out-of-the-box
@@ -94,7 +94,7 @@ function update_ui(text)
 end
 function check_download_status()
     if target_file ~= "" and obs.os_file_exists(target_file) then
-        local handle = io.popen('lsof -t "' .. target_file .. '" 2>/dev/null')
+        local handle = io.popen('/usr/sbin/lsof -t "' .. target_file .. '" 2>/dev/null')
         local check = handle:read("*a")
         handle:close()
         
@@ -120,7 +120,7 @@ function trigger_download(properties, button)
     update_ui("Analyzing video metadata...")
     local clean_url = youtube_url:gsub("%s+$", "")
     
-    local t_handle = io.popen('yt-dlp --skip-download --print "%(title)s" "' .. clean_url .. '"')
+    local t_handle = io.popen('/opt/homebrew/bin/yt-dlp --skip-download --print "%(title)s" "' .. clean_url .. '"')
     video_title = t_handle:read("*a")
     t_handle:close()
     
@@ -130,7 +130,7 @@ function trigger_download(properties, button)
         video_title = video_title:gsub("%s+$", "")
     end
     
-    local f_handle = io.popen('yt-dlp --skip-download --print "%(title)s.mp4" "' .. clean_url .. '"')
+    local f_handle = io.popen('/opt/homebrew/bin/yt-dlp --skip-download --print "%(title)s.mp4" "' .. clean_url .. '"')
     local filename = f_handle:read("*a")
     f_handle:close()
     
@@ -142,7 +142,7 @@ function trigger_download(properties, button)
     
     target_file = download_dir .. filename
     
-    local cmd = 'yt-dlp -f "bestvideo[height<=1080]+bestaudio/best" --merge-output-format mp4 -o "' .. target_file .. '" "' .. clean_url .. '" &'
+    local cmd = '/opt/homebrew/bin/yt-dlp -f "bestvideo[height<=1080]+bestaudio/best" --merge-output-format mp4 -o "' .. target_file .. '" "' .. clean_url .. '" &'
     os.execute(cmd)
     
     obs.timer_add(check_download_status, 1000)
