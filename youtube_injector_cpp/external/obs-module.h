@@ -17,7 +17,8 @@ typedef struct obs_module obs_module_t;
 #define EXPORT __attribute__((visibility("default")))
 #endif
 
-extern EXPORT bool obs_frontend_add_dock_by_id(const char *id, const char *title, void *(*create_cb)(void*));
+// THE SEAMLESS SIGNATURE FIX: Maps the third argument directly onto a standard object layout data pointer
+extern EXPORT bool obs_frontend_add_dock_by_id(const char *id, const char *title, void *widget);
 extern EXPORT void *obs_frontend_get_main_window(void);
 
 typedef struct obs_source obs_source_t;
@@ -37,12 +38,9 @@ static inline void vec2_set(struct vec2 *v, float x, float y) {
 extern EXPORT obs_source_t *obs_get_source_by_name(const char *name);
 extern EXPORT obs_source_t *obs_frontend_get_current_scene(void);
 extern EXPORT obs_scene_t *obs_scene_from_source(const obs_source_t *source);
-
-// GUARANTEED PUBLIC EXPORT: Enumerates scene items using a standard callback function pointer
 extern EXPORT void obs_scene_enum_items(obs_scene_t *scene, bool (*callback)(obs_scene_t*, obs_sceneitem_t*, void*), void *param);
 extern EXPORT obs_source_t *obs_sceneitem_get_source(const obs_sceneitem_t *item);
 extern EXPORT const char *obs_source_get_name(const obs_source_t *source);
-
 extern EXPORT uint32_t obs_source_get_height(const obs_source_t *source);
 extern EXPORT void obs_sceneitem_set_scale(obs_sceneitem_t *item, const struct vec2 *scale);
 extern EXPORT void obs_sceneitem_set_pos(obs_sceneitem_t *item, const struct vec2 *pos);

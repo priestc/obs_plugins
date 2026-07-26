@@ -4,12 +4,38 @@
 #include <QtWidgets/QLineEdit>
 #include <QtWidgets/QPushButton>
 #include <QtWidgets/QVBoxLayout>
-
+#include <QtWidgets/QMessageBox> // THE POPUP INCLUDE: Native Qt modal alert dialog window
 #include <string>
 #include <cstdlib>
 #include <cstring>
 
-OBS_DECLARE_MODULE()
+#ifndef obs_module_text
+#define obs_module_text(val) val
+#endif
+
+extern "C" {
+    obs_module_t *obs_current_module_ptr = nullptr;
+    
+    EXPORT void obs_module_set_pointer(obs_module_t *module) {
+        obs_current_module_ptr = module;
+    }
+    
+    EXPORT obs_module_t *obs_current_module(void) {
+        return obs_current_module_ptr;
+    }
+    
+    EXPORT const char *obs_module_ver(void) {
+        return "1.0.0";
+    }
+    
+    EXPORT const char *obs_module_name(void) {
+        return "YouTube Injector";
+    }
+    
+    EXPORT const char *obs_module_description(void) {
+        return "Native C++ YouTube Video Loader and Canvas Auto-Aligner";
+    }
+}
 
 const int TARGET_HEIGHT = 270;
 const int BORDER_PADDING = 40;
@@ -89,13 +115,21 @@ void AlignVideoGeometry() {
     obs_source_release(video_source);
 }
 
-static void* CreateYouTubeInjectorDockInstance(void* parent) {
+static QWidget* CreateYouTubeInjectorDockInstance(void* parent) {
     return new YouTubeInjectorDock((QWidget*)parent);
 }
 
-bool obs_module_load(void) {
-    obs_frontend_add_dock_by_id("youtube_injector_native_dock", "YouTube Injector", CreateYouTubeInjectorDockInstance);
-    return true;
+extern "C" {
+    EXPORT bool obs_module_load(void) {
+        QMainWindow *main_window = (QMainWindow*)obs_frontend_get_main_window();
+        YouTubeInjectorDock *dock = new YouTubeInjectorDock(main_window);
+        obs_frontend_add_dock_by_id("youtube_injector_native_dock", "YouTube Injector", dock);
+        
+        // THE SUCCESS CONFIRMATION POPUP: Fires a blocking visual confirmation box instantly on module init
+        QMessageBox::information(main_window, "YouTube Injector Status", "Plugin loaded successfully inside memory registers!");
+        
+        return true;
+    }
+    
+    EXPORT void obs_module_unload(void) {}
 }
-
-void obs_module_unload(void) {}

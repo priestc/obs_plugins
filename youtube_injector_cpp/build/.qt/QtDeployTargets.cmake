@@ -1,2 +1,2 @@
-set(__QT_DEPLOY_TARGET_youtube_injector_FILE /Users/chrispriest/Documents/GitHub/obs_plugins/youtube_injector_cpp/build/youtube_injector)
+set(__QT_DEPLOY_TARGET_youtube_injector_FILE /Users/chrispriest/Documents/GitHub/obs_plugins/youtube_injector_cpp/build/youtube_injector.bundle/Contents/MacOS/youtube_injector)
 set(__QT_DEPLOY_TARGET_youtube_injector_TYPE MODULE_LIBRARY)

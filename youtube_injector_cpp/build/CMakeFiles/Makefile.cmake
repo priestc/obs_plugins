@@ -392,6 +392,7 @@ set(CMAKE_MAKEFILE_DEPENDS
   "/opt/homebrew/share/cmake/Modules/Linker/AppleClang-C.cmake"
   "/opt/homebrew/share/cmake/Modules/Linker/AppleClang-CXX.cmake"
   "/opt/homebrew/share/cmake/Modules/Linker/AppleClang.cmake"
+  "/opt/homebrew/share/cmake/Modules/MacOSXBundleInfo.plist.in"
   "/opt/homebrew/share/cmake/Modules/MacroAddFileDependencies.cmake"
   "/opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-C.cmake"
   "/opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-CXX.cmake"
@@ -424,6 +425,9 @@ set(CMAKE_MAKEFILE_PRODUCTS
   "CMakeFiles/4.4.0/CMakeCXXCompiler.cmake"
   ".qt/QtDeploySupport.cmake"
   ".qt/QtDeployTargets.cmake"
+  "youtube_injector.bundle/Contents/MacOS"
+  "youtube_injector.bundle/Contents/Info.plist"
+  "youtube_injector.bundle/Contents/Info.plist"
   "CMakeFiles/CMakeDirectoryInformation.cmake"
   )
 
